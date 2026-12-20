@@ -222,7 +222,7 @@ body.pc #game{cursor:crosshair}
   <div id="hud" class="hidden">
     <div class="hudbox" id="ammoBox"><div class="hudnum red" id="hudAmmo">60</div><div class="hudlabel">Munição</div></div>
     <div class="hudbox" id="healthBox"><div class="hudnum red" id="hudHp">100%</div><div class="hudlabel">Saúde</div></div>
-    <div class="hudbox" id="armsBox"><div id="weaponsHud"><span id="w2">2</span><span id="w3">3</span><span id="w4">4</span></div><div class="hudlabel">Armas</div><div class="hudlabel" id="weaponName">Pistola</div></div>
+    <div class="hudbox" id="armsBox"><div id="weaponsHud"><span id="w1">1</span><span id="w2">2</span><span id="w3">3</span></div><div class="hudlabel">Armas</div><div class="hudlabel" id="weaponName">Pistola</div></div>
     <div class="hudbox" id="faceBox"><canvas id="face" width="36" height="42"></canvas></div>
     <div class="hudbox" id="armorBox"><div class="hudnum red" id="hudArmor">0%</div><div class="hudlabel">Armadura</div></div>
     <div class="hudbox" id="ammoList">
@@ -278,9 +278,9 @@ body.pc #game{cursor:crosshair}
   <div id="howScr" class="screen hidden">
     <div class="panel"><h2>Como jogar</h2>
       <p><b>Celular deitado:</b> vire o celular de lado para jogar. Joystick esquerdo anda, arraste o lado direito da tela para mirar, botão <b>ATIRAR</b> atira, <b>USAR</b> abre portas e <b>ARMA</b> troca de arma.</p>
-      <p><b>PC:</b> <b>WASD</b> anda (setas também, ←/→ viram), <b>mouse</b> mira, <b>clique</b> atira, <b>E</b> usa/abre, <b>2/3/4</b> ou <b>Q</b>/roda do mouse trocam de arma, <b>Shift</b> corre, <b>M</b> minimapa, <b>F</b> tela cheia, <b>P</b>/Esc pausa.</p>
+      <p><b>PC:</b> <b>WASD</b> anda (setas também, ←/→ viram), <b>mouse</b> mira, <b>clique</b> atira, <b>E</b> usa/abre, <b>1/2/3</b> ou <b>Q</b>/roda do mouse trocam de arma, <b>Shift</b> corre, <b>M</b> minimapa, <b>F</b> tela cheia, <b>P</b>/Esc pausa.</p>
       <p>A <b>chave dourada</b> fica escondida e guardada em sala lateral ou fundo de corredor — explore, ela não aparece no minimapa. Ache a porta de <b>SAÍDA</b> e aperte USAR. Botijões explodem — atire de longe! Merenda cura, colete protege.</p>
-      <p>O jogo é <b>gore</b>: sangue jorra na direção do tiro (a doze faz carnificina), respinga e fica na parede, forma poças onde o monstro cai e suja as bordas da sua visão quando você apanha. Os possuídos estão <b>rápidos e agressivos</b>: eles cercam, atiram de longe e vêm em bando — Pegar a chave pode atrair um ou dois possuídos de longe — ouça a porta abrindo e se prepare. A trilha é thrash metal original extremamente frenético (208–228 BPM, pedal duplo e riff sem pausa), tocando sem parar do menu à vitória; cada efeito sonoro tem causa na tela — passo, faísca, porta rangendo, sino, trovão no pátio, pistola com estalo seco de verdade, doze com estrondo grave e pump, metralhadora em rajada pesada — tudo com eco de corredor e os monstros gritando quando te veem, apanham e morrem (o brutamontes ruge, a sombra grita no avanço e a Maria grita e ri nas fases dela). O botão 🔊 liga/desliga tudo.</p>
+      <p>O jogo é <b>gore</b>: sangue jorra na direção do tiro (a doze faz carnificina), respinga e fica na parede, forma poças onde o monstro cai e suja as bordas da sua visão quando você apanha. Os possuídos estão <b>rápidos e agressivos</b>: eles cercam, atiram de longe e vêm em bando — Pegar a chave pode atrair um ou dois possuídos de longe — ouça a porta abrindo e se prepare. A trilha é thrash metal original extremamente frenético e cabuloso (216–236 BPM, guitarra grave distorcida, pedal duplo em semicolcheia, riff sem pausa, órgão sombrio e sino de escola distorcido por baixo), tocando sem parar do menu à vitória; cada efeito sonoro tem causa na tela — passo, faísca, porta rangendo, sino, trovão no pátio, pistola com estalo seco de verdade, doze com estrondo grave e pump, metralhadora em rajada pesada — tudo com eco de corredor e os monstros gritando quando te veem, apanham e morrem (o brutamontes ruge, a sombra grita no avanço e a Maria grita e ri nas fases dela). O botão 🔊 liga/desliga tudo.</p>
       <p>No fim do caminho, <b>Maria do Livramento</b> espera na diretoria. Quando ela gritar e brilhar, saia da frente. Antes de <b>investir</b> ou <b>agarrar</b>, um aviso vermelho aparece na tela — desvie e recue.</p>
       <p>Em <b>Configurações</b> você escolhe a <b>dificuldade</b> (Fácil, Normal ou Pesadelo) e pode ligar o modo <b>menos gore</b>. Seu <b>progresso, configurações e recorde</b> ficam salvos neste aparelho. Pause o jogo para ver pontos, tempo e segredos.</p>
       <button class="btn" data-back="menu">Voltar</button></div>
@@ -1210,275 +1210,258 @@ const BLOOD_SCR=(()=>{const c=mkCanvas(320,200),g=c.getContext("2d");
   hole.addColorStop(1,"rgba(0,0,0,0)");
   g.fillStyle=hole;g.beginPath();g.arc(0,0,134,0,TAU);g.fill();g.restore();
   return c})();
-/* ===== ARMAS E MAOS (redesenho): FPS classico, grandes e centralizadas =====
-   Cano unico legivel recuando pro centro, corpo/coronha reconhecivel e
-   EXATAMENTE duas maos: direita no gatilho (indicador dentro do guarda-mato,
-   3 dedos enrolados na empunhadura, polegar do outro lado) e esquerda na
-   frente (pump da doze / apoiando a pistola / alca da metralhadora).
-   Antebracos com manga azul saem dos cantos inferiores e LIGAM na mao,
-   sem manga flutuando e sem dedo duplicado. */
+/* ===== ARMAS E MAOS: FPS classico, grandes e centralizadas =====
+   Desenho original a partir de como as maos seguram de verdade:
+   pistola com as duas maos envolvendo a empunhadura (polegar pra frente
+   ao lado da armacao), doze com a mao esquerda sob o pump e a direita
+   na coronha, metralhadora pesada pelas alcas laterais. Cada mao e um
+   PUNHO SOLIDO com sombreamento, nos dos dedos e polegar como forma
+   unica — sem dedos individuais empilhados. Exatamente duas maos,
+   antebracos simetricos com manga azul saindo dos cantos inferiores.
+   Cano unico nas tres armas. */
 function weaponSprite(kind,frame){const c=mkCanvas(360,320),g=c.getContext("2d");
-  const SK={l:"#c08a58",b:"#96683c",d:"#6b4525",s:"#472a14",nail:"#e2c298"};
-  const poly=(pts,fill,stroke)=>{g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));
+  const SK={l:"#c9975f",b:"#9c6c3c",d:"#6f4722",s:"#422712"};
+  const OUT="rgba(26,14,5,.88)";
+  const poly=(pts,fill)=>{g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));
     g.closePath();g.fillStyle=fill;g.fill();
-    if(stroke!==false){g.strokeStyle="rgba(0,0,0,.55)";g.lineWidth=2;g.stroke()}};
+    g.strokeStyle="rgba(0,0,0,.6)";g.lineWidth=2.6;g.stroke()};
   const rr=(x,y,w,h,r,fill)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);
     g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();
-    g.fillStyle=fill;g.fill();g.strokeStyle="rgba(0,0,0,.5)";g.lineWidth=2;g.stroke()};
+    g.fillStyle=fill;g.fill();g.strokeStyle="rgba(0,0,0,.6)";g.lineWidth=2.6;g.stroke()};
   const gradX=(x,w,stops)=>{const gr=g.createLinearGradient(x,0,x+w,0);
     stops.forEach(s=>gr.addColorStop(s[0],s[1]));return gr};
-  const metal=(x,w)=>gradX(x,w,[[0,"#141419"],[0.18,"#34343e"],[0.42,"#6a6a76"],
-    [0.52,"#9797a4"],[0.64,"#55555f"],[0.86,"#26262e"],[1,"#0c0c10"]]);
-  const metalDark=(x,w)=>gradX(x,w,[[0,"#0a0a0d"],[0.3,"#23232a"],[0.5,"#45454f"],
+  const metal=(x,w)=>gradX(x,w,[[0,"#141419"],[0.18,"#34343e"],[0.42,"#6d6d79"],
+    [0.52,"#9c9ca9"],[0.64,"#55555f"],[0.86,"#26262e"],[1,"#0c0c10"]]);
+  const metalDark=(x,w)=>gradX(x,w,[[0,"#0a0a0d"],[0.3,"#23232a"],[0.5,"#484852"],
     [0.74,"#1c1c22"],[1,"#060607"]]);
-  const wood=(x,w)=>gradX(x,w,[[0,"#331d0b"],[0.2,"#6b421f"],[0.45,"#9a6534"],
-    [0.6,"#b07a40"],[0.82,"#5e3714"],[1,"#2a1606"]]);
-  const skinG=(x,w)=>gradX(x,w,[[0,SK.s],[0.25,SK.d],[0.5,SK.l],[0.75,SK.b],[1,SK.s]]);
-  function woodGrain(x,y,w,h){g.lineWidth=1.6;
+  const wood=(x,w)=>gradX(x,w,[[0,"#2a1606"],[0.2,"#5a3418"],[0.45,"#7d4c22"],
+    [0.6,"#8f5a2a"],[0.82,"#4c2a10"],[1,"#201004"]]);
+  function woodGrain(x,y,w,h){g.lineWidth=1.7;
     for(let i=0;i<9;i++){const gx=x+6+rnd()*(w-12);
-      g.strokeStyle=rnd()<0.55?"rgba(52,28,9,.5)":"rgba(215,155,90,.38)";
+      g.strokeStyle=rnd()<0.55?"rgba(52,28,9,.5)":"rgba(220,160,95,.4)";
       g.beginPath();g.moveTo(gx,y+3);
       g.bezierCurveTo(gx+(rnd()-0.5)*8,y+h*0.35,gx+(rnd()-0.5)*8,y+h*0.7,gx+(rnd()-0.5)*6,y+h-3);
       g.stroke()}}
-  /* dedo: capsula grossa com contorno, luz em cima, dobra do no e unha na ponta.
-     (x1,y1) = base junto a mao, (x2,y2) = ponta com unha. */
-  function finger(x1,y1,x2,y2,w){
+  /* forma unica arredondada (polegar / indicador): capsula grossa com
+     contorno e luz em cima, sem unha nem detalhe que vire pilha */
+  function capsule(x1,y1,x2,y2,w){
     g.lineCap="round";
-    g.strokeStyle="rgba(52,30,13,.85)";g.lineWidth=w+3.4;
+    g.strokeStyle=OUT;g.lineWidth=w+5;
     g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();
-    const gr=g.createLinearGradient(x1,y1-w/2,x1,y1+w/2);
-    gr.addColorStop(0,SK.l);gr.addColorStop(0.5,SK.b);gr.addColorStop(1,SK.d);
+    const gr=g.createLinearGradient(x1-w/2,y1,x1+w/2,y1);
+    gr.addColorStop(0,SK.d);gr.addColorStop(0.38,SK.l);
+    gr.addColorStop(0.72,SK.b);gr.addColorStop(1,SK.s);
     g.strokeStyle=gr;g.lineWidth=w;
     g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();
-    const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len;
-    g.strokeStyle="rgba(255,220,180,.55)";g.lineWidth=Math.max(2,w*0.2);
-    g.beginPath();g.moveTo(x1-uy*w*0.3,y1+ux*w*0.3-1);
-    g.lineTo(x2-ux*w*0.42-uy*w*0.3,y2-uy*w*0.42+ux*w*0.3-1);g.stroke();
-    for(const t of[0.42,0.7]){const kx=x1+dx*t,ky=y1+dy*t;
-      g.strokeStyle="rgba(74,42,18,.6)";g.lineWidth=2.2;
-      g.beginPath();g.moveTo(kx-uy*w*0.36,ky+ux*w*0.36);
-      g.lineTo(kx+uy*w*0.36,ky-ux*w*0.36);g.stroke()}
-    /* unha na ponta */
-    const nx=x2-ux*w*0.3,ny=y2-uy*w*0.3;
-    g.save();g.translate(nx,ny);g.rotate(Math.atan2(dy,dx));
-    g.fillStyle=SK.nail;g.beginPath();g.ellipse(0,0,w*0.26,w*0.23,0,0,TAU);g.fill();
-    g.fillStyle="rgba(255,246,228,.8)";
-    g.beginPath();g.ellipse(-w*0.07,-w*0.08,w*0.15,w*0.11,-0.4,0,TAU);g.fill();
-    g.strokeStyle="rgba(96,54,28,.65)";g.lineWidth=1.4;
-    g.beginPath();g.ellipse(0,0,w*0.26,w*0.23,0,0,TAU);g.stroke();g.restore();
+    g.strokeStyle="rgba(255,224,186,.5)";g.lineWidth=Math.max(2.4,w*0.22);
+    g.beginPath();g.moveTo(x1-w*0.2,y1-2);g.lineTo(x2-w*0.2,y2+2);g.stroke();
     g.lineCap="butt"}
-  /* antebraco: sai do canto inferior e liga no pulso (wx,wy) da mao.
-     Manga azul na maior parte, punho e pulso de pele no fim. */
+  /* antebraco: manga azul sai do canto inferior, punho da jaqueta e
+     pulso de pele ligando DENTRO do punho. Mesma largura dos dois lados. */
   function arm(side,wx,wy){
-    const bx=180+side*196,by=338;                 /* base fora da tela, no canto */
+    const bx=180+side*166,by=358;
     const dx=wx-bx,dy=wy-by,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len;
-    const pxn=-uy,pyn=ux,w0=58,w1=27;              /* meia-largura base/pulso */
-    const P=(t,w)=>[bx+dx*t+pxn*w,by+dy*t+pyn*w];
-    const sleeve=gradX(Math.min(bx,wx)-40,Math.abs(bx-wx)+80,
-      [[0,"#101a2c"],[0.45,"#2e4266"],[0.75,"#22334f"],[1,"#0b1322"]]);
-    poly([P(0,w0),P(0.78,w1+7),P(0.86,w1+3),P(0.86,-w1-3),P(0.78,-w1-7),P(0,-w0)],sleeve);
-    /* dobras da manga */
-    g.strokeStyle="rgba(6,10,18,.65)";g.lineWidth=3;
-    for(const t of[0.3,0.48,0.64]){const a=P(t,w0*(1-t)+w1*t-6),b=P(t+0.1,-(w0*(1-t)+w1*t-8));
+    const px=-uy,py=ux;
+    const P=(t,w)=>[bx+dx*t+px*w,by+dy*t+py*w];
+    const hw=t=>64+(30-64)*t;                       /* meia-largura */
+    const cyl=(t,stops)=>{const a=P(t,-hw(t)),b=P(t,hw(t));
+      const gr=g.createLinearGradient(a[0],a[1],b[0],b[1]);
+      stops.forEach(s=>gr.addColorStop(s[0],s[1]));return gr};
+    const seg=(t0,t1,fill)=>poly([P(t0,hw(t0)),P(t1,hw(t1)),P(t1,-hw(t1)),P(t0,-hw(t0))],fill);
+    const t1=Math.max(0.2,1-40/len),t2=Math.max(t1+0.03,1-17/len);
+    seg(0,t1,cyl(0.45,[[0,"#0c1424"],[0.32,"#283c5e"],[0.55,"#344e7a"],
+      [0.78,"#1f2f4a"],[1,"#091120"]]));            /* manga */
+    const hs=py<0?1:-1;                             /* borda de cima = luz */
+    g.strokeStyle="rgba(165,195,238,.45)";g.lineWidth=3;g.lineCap="round";
+    {const a=P(0.04,hs*(hw(0.04)-7)),b=P(t1,hs*(hw(t1)-5));
+     g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}
+    g.strokeStyle="rgba(5,9,17,.6)";g.lineWidth=3.4;  /* dobras da manga */
+    for(const t of[0.34,0.55]){const a=P(t,hw(t)-8),b=P(t+0.07,-(hw(t)-10));
       g.beginPath();g.moveTo(a[0],a[1]);
-      g.quadraticCurveTo((a[0]+b[0])/2+ux*8,(a[1]+b[1])/2+uy*8,b[0],b[1]);g.stroke()}
-    g.strokeStyle="rgba(155,185,230,.4)";g.lineWidth=2.4;
-    {const a=P(0.06,w0-8),b=P(0.8,w1);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}
-    /* punho da jaqueta */
-    poly([P(0.8,w1+6),P(0.9,w1+2),P(0.9,-w1-2),P(0.8,-w1-6)],"#16233a");
-    /* pulso de pele ligando na mao */
-    poly([P(0.88,w1),[wx+pxn*(w1-3),wy+pyn*(w1-3)],[wx-pxn*(w1-3),wy-pyn*(w1-3)],P(0.88,-w1)],
-      skinG(wx-30,60))}
-  /* dorso da mao: volume arredondado atras dos dedos */
-  function handBack(cx,cy,rx,ry,rot){
-    g.save();g.translate(cx,cy);g.rotate(rot||0);
-    const gr=g.createRadialGradient(-rx*0.3,-ry*0.35,4,0,0,Math.max(rx,ry)*1.25);
-    gr.addColorStop(0,SK.l);gr.addColorStop(0.55,SK.b);gr.addColorStop(1,SK.s);
-    g.fillStyle=gr;g.beginPath();g.ellipse(0,0,rx,ry,0,0,TAU);g.fill();
-    g.strokeStyle="rgba(52,30,13,.7)";g.lineWidth=2.4;g.stroke();
-    g.strokeStyle="rgba(255,220,180,.35)";g.lineWidth=3;
-    g.beginPath();g.ellipse(0,0,rx*0.78,ry*0.78,0,Math.PI*1.05,Math.PI*1.55);g.stroke();
-    g.restore()}
-  /* mao direita na empunhadura: dorso a direita, 3 dedos enrolados na frente
-     (pontas com unha do lado esquerdo), polegar subindo do outro lado e
-     indicador curvado dentro do guarda-mato, no gatilho. */
-  function triggerHand(gripCx,fingerY,guardY){
-    arm(1,gripCx+62,fingerY+58);
-    handBack(gripCx+58,fingerY+30,36,54,0.16);
-    for(let i=0;i<3;i++){const fy=fingerY+i*23;
-      finger(gripCx+52,fy-3,gripCx-34,fy+4,21.5-i*0.8)}
-    finger(gripCx-38,fingerY+16,gripCx-44,fingerY-26,19);       /* polegar */
-    finger(gripCx+54,guardY-16,gripCx+18,guardY-6,17.5);        /* indicador... */
-    finger(gripCx+18,guardY-6,gripCx+11,guardY+13,15.5)}        /* ...no gatilho */
-  function triggerGuard(cx,y,w){
-    g.strokeStyle="#101014";g.lineWidth=10;g.lineCap="round";
-    g.beginPath();g.moveTo(cx-w/2,y-14);g.quadraticCurveTo(cx-w/2,y+22,cx,y+24);
-    g.quadraticCurveTo(cx+w/2,y+22,cx+w/2,y-14);g.stroke();
-    g.strokeStyle="rgba(200,206,218,.5)";g.lineWidth=2.6;
-    g.beginPath();g.moveTo(cx-w/2-4,y-12);g.quadraticCurveTo(cx-w/2-4,y+20,cx-4,y+26);g.stroke();
-    g.strokeStyle="#050506";g.lineWidth=7;
-    g.beginPath();g.moveTo(cx+7,y-12);g.quadraticCurveTo(cx+13,y+4,cx+5,y+17);g.stroke();
+      g.quadraticCurveTo((a[0]+b[0])/2+ux*9,(a[1]+b[1])/2+uy*9,b[0],b[1]);g.stroke()}
+    seg(t1,t2,cyl((t1+t2)/2,[[0,"#0a1220"],[0.45,"#24365a"],[1,"#081020"]])); /* punho */
+    /* pulso de pele, entrando sob o punho fechado */
+    const ex=wx+ux*24,ey=wy+uy*24;
+    poly([P(t2-0.02,hw(t2)),[ex+px*24,ey+py*24],[ex-px*24,ey-py*24],P(t2-0.02,-hw(t2))],
+      cyl(0.95,[[0,SK.s],[0.35,SK.b],[0.58,SK.l],[1,SK.s]]));
     g.lineCap="butt"}
+  /* PUNHO FECHADO solido: dorso da mao como massa unica, borda superior
+     com nos dos dedos, sulcos curtos e linhas suaves de dedos enrolados.
+     thumb = [x1,y1,x2,y2,w] polegar como forma unica (ou null). */
+  function fist(cx,cy,w,h,rot,thumb){
+    if(thumb)capsule(thumb[0],thumb[1],thumb[2],thumb[3],thumb[4]);
+    g.save();g.translate(cx,cy);g.rotate(rot||0);
+    const gr=g.createRadialGradient(-w*0.2,-h*0.34,6,0,0,Math.max(w,h)*0.78);
+    gr.addColorStop(0,SK.l);gr.addColorStop(0.5,SK.b);
+    gr.addColorStop(0.85,SK.d);gr.addColorStop(1,SK.s);
+    g.beginPath();
+    const tw=w/2,th=h/2;
+    g.moveTo(-tw+6,-th+10);
+    for(let i=0;i<4;i++){const x0=-tw+6+i*(w-12)/4,x1=x0+(w-12)/4;  /* nos */
+      g.quadraticCurveTo((x0+x1)/2,-th-2,x1,-th+10)}
+    g.bezierCurveTo(tw+3,-th+h*0.34,tw-2,th-h*0.3,tw-w*0.2,th-4);
+    g.quadraticCurveTo(0,th+7,-tw+w*0.2,th-4);
+    g.bezierCurveTo(-tw+2,th-h*0.3,-tw-3,-th+h*0.34,-tw+6,-th+10);
+    g.closePath();g.fillStyle=gr;g.fill();
+    g.strokeStyle=OUT;g.lineWidth=3.4;g.stroke();
+    g.clip();
+    g.strokeStyle="rgba(255,226,190,.4)";g.lineWidth=5;g.lineCap="round";
+    g.beginPath();g.ellipse(0,0,tw*0.82,th*0.82,0,Math.PI*1.08,Math.PI*1.5);g.stroke();
+    const sh=g.createLinearGradient(0,th*0.25,0,th+8);
+    sh.addColorStop(0,"rgba(40,20,6,0)");sh.addColorStop(1,"rgba(40,20,6,.5)");
+    g.fillStyle=sh;g.fillRect(-tw-4,0,w+8,th+10);
+    g.restore();
+    g.save();g.translate(cx,cy);g.rotate(rot||0);
+    g.strokeStyle="rgba(66,36,14,.45)";g.lineWidth=3;g.lineCap="round";
+    for(let i=1;i<4;i++){const x=-tw+6+i*(w-12)/4;   /* sulcos entre nos */
+      g.beginPath();g.moveTo(x,-th+8);
+      g.quadraticCurveTo(x+2,-th+16,x+1,-th+23);g.stroke()}
+    g.strokeStyle="rgba(66,36,14,.26)";g.lineWidth=3.6;
+    for(const yy of[0.06,0.3]){                       /* dedos enrolados */
+      g.beginPath();g.moveTo(-tw*0.72,th*yy*2);
+      g.quadraticCurveTo(0,th*yy*2+9,tw*0.72,th*yy*2);g.stroke()}
+    g.restore();g.lineCap="butt"}
+  function triggerGuard(cx,y,w){
+    g.strokeStyle="#0d0d10";g.lineWidth=11;g.lineCap="round";
+    g.beginPath();g.moveTo(cx-w/2,y-12);g.quadraticCurveTo(cx-w/2,y+24,cx,y+26);
+    g.quadraticCurveTo(cx+w/2,y+24,cx+w/2,y-12);g.stroke();
+    g.strokeStyle="rgba(205,212,224,.45)";g.lineWidth=2.6;
+    g.beginPath();g.moveTo(cx-w/2-4,y-10);g.quadraticCurveTo(cx-w/2-4,y+22,cx-4,y+28);g.stroke();
+    g.strokeStyle="#050506";g.lineWidth=7;
+    g.beginPath();g.moveTo(cx+6,y-10);g.quadraticCurveTo(cx+12,y+5,cx+4,y+18);g.stroke();
+    g.lineCap="butt"}
+  function muzzle(cx,y,rx,ry){
+    g.fillStyle="#000";g.beginPath();g.ellipse(cx,y,rx,ry,0,0,TAU);g.fill();
+    g.strokeStyle="rgba(212,220,232,.75)";g.lineWidth=2;
+    g.beginPath();g.ellipse(cx,y,rx,ry,0,0,TAU);g.stroke()}
   if(kind===0){/* ============ PISTOLA ============ */
-    const back=frame?15:0;
-    /* empunhadura escura (a mao cobre a maior parte) */
-    poly([[142,198],[218,198],[228,320],[132,320]],metalDark(132,96));
-    poly([[150,208],[210,208],[218,306],[142,306]],
-      gradX(142,76,[[0,"#1d1d24"],[0.5,"#33333e"],[1,"#141419"]]));
-    for(let i=0;i<5;i++){g.strokeStyle="rgba(0,0,0,.5)";g.lineWidth=2.4;
-      g.beginPath();g.moveTo(156+i*13,214);g.lineTo(152+i*14,300);g.stroke()}
-    rr(128,304,104,16,5,metal(128,104));                        /* base do carregador */
+    const back=frame?16:0,sy=36+back;
+    arm(-1,112,288);arm(1,248,282);
+    /* empunhadura (as maos cobrem as laterais) */
+    poly([[146,196],[214,196],[228,320],[132,320]],metalDark(132,96));
+    poly([[156,210],[204,210],[212,306],[148,306]],
+      gradX(148,64,[[0,"#1d1d24"],[0.5,"#363642"],[1,"#141419"]]));
+    rr(148,304,64,16,5,metal(148,64));                 /* base do carregador */
     /* armacao + guarda-mato */
-    poly([[138,162],[222,162],[220,202],[140,202]],metal(138,84));
-    triggerGuard(180,206,56);
-    rr(204,172,18,9,4,"#141419");
-    g.fillStyle="#c8ccd4";g.beginPath();g.arc(150,182,4.6,0,TAU);g.fill();
-    /* ferrolho: um bloco so, estreitando ate a boca do cano */
-    const sy=38+back;
-    if(back){poly([[164,40],[196,40],[200,86],[160,86]],metalDark(160,40));
-      rr(170,46,20,9,3,"#050506")}                              /* cano exposto */
-    poly([[157,sy],[203,sy],[229,sy+128],[131,sy+128]],metal(131,98));
-    poly([[168,sy],[192,sy],[199,sy+128],[161,sy+128]],         /* topo do ferrolho */
-      gradX(161,38,[[0,"rgba(255,255,255,.05)"],[0.5,"rgba(255,255,255,.34)"],[1,"rgba(255,255,255,.04)"]]));
-    poly([[157,sy],[166,sy],[150,sy+128],[131,sy+128]],"rgba(255,150,80,.13)");
-    poly([[194,sy],[203,sy],[229,sy+128],[210,sy+128]],"rgba(0,0,0,.32)");
-    /* janela de ejecao */
-    poly([[199,sy+34],[215,sy+40],[217,sy+66],[201,sy+62]],"#0a0a0c");
-    poly([[203,sy+40],[211,sy+43],[212,sy+59],[204,sy+56]],
-      gradX(203,9,[[0,"#4c5058"],[0.5,"#9aa0ac"],[1,"#33363e"]]));
-    /* serrilhado traseiro, discreto */
-    for(let i=0;i<4;i++){const yy=sy+92+i*7;
+    poly([[136,156],[224,156],[220,202],[140,202]],metal(136,88));
+    triggerGuard(180,202,56);
+    g.fillStyle="#c8ccd4";g.beginPath();g.arc(148,180,4.6,0,TAU);g.fill();
+    /* ferrolho: bloco unico estreitando ate a boca */
+    if(back){poly([[165,38],[195,38],[199,80],[161,80]],metalDark(161,38));
+      rr(171,44,18,10,3,"#050506")}                    /* cano exposto */
+    poly([[150,sy],[210,sy],[232,sy+126],[128,sy+126]],metal(128,104));
+    poly([[169,sy],[191,sy],[197,sy+126],[163,sy+126]],
+      gradX(163,34,[[0,"rgba(255,255,255,.05)"],[0.5,"rgba(255,255,255,.34)"],[1,"rgba(255,255,255,.04)"]]));
+    poly([[150,sy],[160,sy],[147,sy+126],[128,sy+126]],"rgba(255,150,80,.13)");
+    poly([[200,sy],[210,sy],[232,sy+126],[213,sy+126]],"rgba(0,0,0,.32)");
+    poly([[200,sy+34],[216,sy+40],[218,sy+66],[202,sy+62]],"#0a0a0c"); /* ejecao */
+    poly([[204,sy+40],[212,sy+43],[213,sy+59],[205,sy+56]],
+      gradX(204,9,[[0,"#4c5058"],[0.5,"#9aa0ac"],[1,"#33363e"]]));
+    for(let i=0;i<4;i++){const yy=sy+92+i*7;           /* serrilhado traseiro */
       g.strokeStyle="rgba(0,0,0,.65)";g.lineWidth=3.2;
-      g.beginPath();g.moveTo(136+i*0.5,yy);g.lineTo(149,yy+5);g.stroke();
-      g.beginPath();g.moveTo(224-i*0.5,yy);g.lineTo(211,yy+5);g.stroke()}
-    /* boca do cano + massa de mira */
-    rr(157,sy-7,46,15,5,metalDark(157,46));
-    g.fillStyle="#000";g.beginPath();g.ellipse(180,sy+1,9.5,4.8,0,0,TAU);g.fill();
-    g.strokeStyle="rgba(205,212,224,.65)";g.lineWidth=1.8;
-    g.beginPath();g.ellipse(180,sy+1,9.5,4.8,0,0,TAU);g.stroke();
-    rr(174,sy-24,12,19,2,"#0e0e10");
-    g.fillStyle="#7dff9a";g.beginPath();g.arc(180,sy-16,3.2,0,TAU);g.fill();
-    /* alca de mira traseira com entalhe no meio */
-    rr(136,sy+112,32,17,3,"#101013");rr(192,sy+112,32,17,3,"#101013");
+      g.beginPath();g.moveTo(137+i*0.5,yy);g.lineTo(150,yy+5);g.stroke();
+      g.beginPath();g.moveTo(223-i*0.5,yy);g.lineTo(210,yy+5);g.stroke()}
+    rr(150,sy-8,60,17,6,metalDark(150,60));           /* boca do cano */
+    muzzle(180,sy+1,10,5);
+    rr(174,sy-27,12,21,2,"#0e0e10");                  /* massa de mira */
+    g.fillStyle="#7dff9a";g.beginPath();g.arc(180,sy-18,3.4,0,TAU);g.fill();
+    rr(131,sy+108,34,19,3,"#101013");rr(195,sy+108,34,19,3,"#101013"); /* alca */
     g.fillStyle="#7dff9a";
-    g.beginPath();g.arc(152,sy+121,3.2,0,TAU);g.fill();
-    g.beginPath();g.arc(208,sy+121,3.2,0,TAU);g.fill();
-    rr(167,sy+126,26,13,4,metalDark(167,26));                  /* cao */
-    /* mao esquerda apoiando por baixo: palma sob a base, pontas dos dedos
-       enroladas na borda inferior, polegar na lateral */
-    arm(-1,106,298);
-    handBack(116,290,44,34,-0.2);
-    for(let i=0;i<4;i++)finger(144+i*23,324,142+i*23,302,17);
-    finger(122,298,112,260,18.5);
-    /* mao direita no gatilho */
-    triggerHand(180,238,206);
+    g.beginPath();g.arc(148,sy+118,3.4,0,TAU);g.fill();
+    g.beginPath();g.arc(212,sy+118,3.4,0,TAU);g.fill();
+    rr(167,sy+124,26,14,4,metalDark(167,26));         /* cao */
+    /* duas maos envolvendo a empunhadura, punhos solidos dos dois lados;
+       polegar pra frente ao lado da armacao, indicador no gatilho */
+    fist(240,248,96,104,-0.1,null);                   /* mao direita */
+    fist(124,254,94,102,0.1,[147,234,156,200,32]);    /* mao esquerda */
   }
   else if(kind===1){/* ============ DOZE / ESCOPETA ============ */
-    const pump=frame?30:0,py=118+pump;
-    /* coronha/empunhadura de madeira */
-    poly([[144,248],[216,248],[232,320],[128,320]],wood(128,104));
-    woodGrain(140,254,80,60);
+    const pf=frame?28:0,py=112+pf;
+    arm(-1,116,242+pf*0.72);arm(1,254,292);
+    /* coronha de madeira */
+    poly([[148,244],[212,244],[230,320],[130,320]],wood(130,100));
+    woodGrain(142,252,76,60);
     /* receptor de aco */
-    poly([[140,192],[220,192],[218,252],[142,252]],metal(140,80));
-    rr(193,204,24,28,4,"#0a0a0c");                              /* janela de ejecao */
-    rr(197,208,16,20,3,gradX(197,16,[[0,"#565b64"],[0.5,"#aeb4c0"],[1,"#3c4048"]]));
-    for(const[px2,py2]of[[154,212],[154,234]]){
-      g.fillStyle="#c8ccd4";g.beginPath();g.arc(px2,py2,4.2,0,TAU);g.fill();
-      g.fillStyle="#2c2c32";g.beginPath();g.arc(px2,py2,1.9,0,TAU);g.fill()}
-    triggerGuard(180,240,54);
-    /* tubo do carregador sob o cano (aparece mais com o pump puxado) */
-    poly([[158,88],[202,88],[207,196],[153,196]],metalDark(153,54));
-    /* CANO UNICO: tubo liso estreitando ate a boca, faixa superior fina */
-    poly([[165,20],[195,20],[207,196],[153,196]],metal(153,54));
-    poly([[175,20],[185,20],[189,196],[171,196]],
-      gradX(171,18,[[0,"rgba(255,255,255,.04)"],[0.5,"rgba(255,255,255,.3)"],[1,"rgba(255,255,255,.03)"]]));
-    poly([[165,20],[170,20],[160,196],[153,196]],"rgba(255,150,80,.14)");
-    poly([[190,20],[195,20],[207,196],[200,196]],"rgba(0,0,0,.3)");
-    /* boca do cano + mira de fibra vermelha */
-    rr(162,11,36,17,5,metalDark(162,36));
-    g.fillStyle="#000";g.beginPath();g.ellipse(180,19,10.5,5.2,0,0,TAU);g.fill();
-    g.strokeStyle="rgba(205,212,224,.7)";g.lineWidth=2;
-    g.beginPath();g.ellipse(180,19,10.5,5.2,0,0,TAU);g.stroke();
-    rr(176,0,8,13,2,"#101013");
-    g.fillStyle="#ff3b1f";g.beginPath();g.arc(180,5,3.8,0,TAU);g.fill();
-    g.fillStyle="#ffd9c8";g.beginPath();g.arc(179,4,1.5,0,TAU);g.fill();
-    /* pump de madeira: bloco unico com veios, sem ripas */
-    const pw2=py+80;
-    poly([[124,py],[236,py],[250,pw2],[110,pw2]],wood(110,140));
-    woodGrain(122,py+6,116,68);
-    poly([[124,py],[236,py],[240,py+13],[120,py+13]],"rgba(255,205,150,.22)");
-    poly([[113,pw2-13],[247,pw2-13],[250,pw2],[110,pw2]],"rgba(0,0,0,.4)");
-    g.strokeStyle="rgba(0,0,0,.6)";g.lineWidth=2.4;
-    g.beginPath();g.moveTo(124,py);g.lineTo(110,pw2);g.lineTo(250,pw2);g.lineTo(236,py);g.stroke();
-    /* mao esquerda segurando o pump: palma por baixo, 4 dedos enrolados na
-       frente com unhas em cima, polegar na lateral direita */
-    arm(-1,132,py+96);
-    handBack(180,py+88,60,27,0);
-    finger(140,py+82,150,py+30,22.5);
-    finger(166,py+86,172,py+26,23);
-    finger(194,py+86,197,py+26,22.5);
-    finger(220,py+82,223,py+32,21);
-    finger(240,py+78,254,py+34,19.5);
-    /* mao direita no gatilho */
-    triggerHand(180,262,240);
+    poly([[138,188],[222,188],[218,250],[142,250]],metal(138,84));
+    rr(196,212,22,26,4,"#0a0a0c");
+    rr(200,216,14,18,3,gradX(200,14,[[0,"#565b64"],[0.5,"#aeb4c0"],[1,"#3c4048"]]));
+    triggerGuard(180,246,54);
+    /* tubo do carregador sob o cano */
+    poly([[159,84],[201,84],[207,196],[153,196]],metalDark(153,54));
+    /* CANO UNICO liso estreitando ate a boca */
+    poly([[164,16],[196,16],[208,196],[152,196]],metal(152,56));
+    poly([[174,16],[186,16],[190,196],[170,196]],
+      gradX(170,20,[[0,"rgba(255,255,255,.04)"],[0.5,"rgba(255,255,255,.3)"],[1,"rgba(255,255,255,.03)"]]));
+    poly([[164,16],[169,16],[159,196],[152,196]],"rgba(255,150,80,.14)");
+    poly([[191,16],[196,16],[208,196],[201,196]],"rgba(0,0,0,.3)");
+    rr(159,7,42,18,6,metalDark(159,42));              /* boca do cano */
+    muzzle(180,16,11,5.5);
+    rr(175,0,10,11,2,"#101013");                      /* mira de fibra */
+    g.fillStyle="#ff3b1f";g.beginPath();g.arc(180,4,4,0,TAU);g.fill();
+    g.fillStyle="#ffd9c8";g.beginPath();g.arc(179,3,1.6,0,TAU);g.fill();
+    /* pump de madeira: bloco unico com veios */
+    poly([[136,py],[224,py],[248,py+84],[112,py+84]],wood(112,136));
+    woodGrain(126,py+8,108,68);
+    poly([[136,py],[224,py],[229,py+14],[131,py+14]],"rgba(255,205,150,.2)");
+    poly([[115,py+70],[245,py+70],[248,py+84],[112,py+84]],"rgba(0,0,0,.42)");
+    g.strokeStyle="rgba(40,20,6,.38)";g.lineWidth=2.8;  /* frisos do pump */
+    for(const ry of[30,54]){const rw2=46+ry*0.26;
+      g.beginPath();g.moveTo(180-rw2,py+ry);g.lineTo(180+rw2,py+ry);g.stroke()}
+    /* mao esquerda sob o pump (punho solido, polegar ao lado do pump,
+       acompanha o movimento do pump) e direita na coronha */
+    fist(158,206+pf,104,88,0.1,[198,196+pf,208,154+pf,29]);
+    capsule(212,254,188,238,20);                      /* indicador */
+    fist(238,266,92,96,-0.12,null);                   /* mao direita */
   }
-  else{/* ============ METRALHADORA DE CANOS GIRATORIOS ============ */
+  else{/* ============ METRALHADORA PESADA ============ */
+    arm(-1,84,286);arm(1,276,286);
+    /* alcas laterais com suporte pro receptor */
+    poly([[88,206],[126,192],[126,230],[88,244]],metalDark(88,38));
+    poly([[272,206],[234,192],[234,230],[272,244]],metalDark(234,38));
+    for(const gx of[66,260]){
+      rr(gx,188,34,118,15,metalDark(gx,34));
+      for(let i=0;i<4;i++){g.strokeStyle="rgba(0,0,0,.55)";g.lineWidth=3;
+        g.beginPath();g.moveTo(gx+3,222+i*20);g.lineTo(gx+31,222+i*20);g.stroke()}}
     /* receptor grande */
-    poly([[106,188],[254,188],[266,320],[94,320]],metal(94,172));
-    rr(124,206,112,62,8,metalDark(124,112));
-    for(let i=0;i<4;i++)rr(138+i*24,222,15,7,3,"rgba(0,0,0,.65)");
-    for(let i=0;i<5;i++){const rx=136+i*22;
-      g.fillStyle="#d4d9e2";g.beginPath();g.arc(rx,214,3.4,0,TAU);g.fill();
-      g.fillStyle="#26262c";g.beginPath();g.arc(rx,214,1.6,0,TAU);g.fill();
-      g.fillStyle="#d4d9e2";g.beginPath();g.arc(rx,260,3.4,0,TAU);g.fill();
-      g.fillStyle="#26262c";g.beginPath();g.arc(rx,260,1.6,0,TAU);g.fill()}
-    rr(100,292,160,20,6,metalDark(100,160));
-    /* fita de municao de latao saindo pela direita, acima da alca */
-    for(let i=0;i<4;i++){const bx=250+i*5,by=196+i*16;
-      rr(bx,by,32,12,4,gradX(bx,32,[[0,"#7a5510"],[0.45,"#e8c65c"],[1,"#8a6214"]]));
-      g.fillStyle="rgba(60,38,4,.8)";g.fillRect(bx+7,by+2,4,8)}
-    /* carenagem dos canos */
-    poly([[124,94],[236,94],[252,194],[108,194]],metal(108,144));
-    for(let r2=0;r2<2;r2++)for(let i=0;i<4;i++){
-      const hx=146+i*23+(r2%2)*11,hy=122+r2*34;
-      g.fillStyle="rgba(5,5,7,.85)";g.beginPath();g.ellipse(hx,hy,6.4,8.4,0,0,TAU);g.fill();
+    poly([[104,182],[256,182],[268,320],[92,320]],metal(92,176));
+    rr(122,202,116,62,8,metalDark(122,116));
+    for(let i=0;i<3;i++)rr(140+i*30,220,18,8,3,"rgba(0,0,0,.65)");
+    for(const[rx,ry]of[[132,211],[228,211],[132,255],[228,255]]){
+      g.fillStyle="#d4d9e2";g.beginPath();g.arc(rx,ry,3.4,0,TAU);g.fill();
+      g.fillStyle="#26262c";g.beginPath();g.arc(rx,ry,1.6,0,TAU);g.fill()}
+    /* caixa de municao embaixo, no centro */
+    poly([[142,264],[218,264],[226,320],[134,320]],metalDark(134,92));
+    rr(142,264,76,13,4,metal(142,76));                /* tampa da caixa */
+    g.fillStyle="rgba(0,0,0,.55)";g.fillRect(158,277,9,43);g.fillRect(193,277,9,43);
+    rr(171,284,18,14,3,gradX(171,18,[[0,"#7a5510"],[0.45,"#e8c65c"],[1,"#8a6214"]]));
+    /* carenagem do cano com furos de refrigeracao */
+    poly([[126,96],[234,96],[256,188],[104,188]],metal(104,152));
+    for(let r2=0;r2<2;r2++)for(let i=0;i<3;i++){
+      const hx=152+i*28+(r2%2)*14,hy=126+r2*34;
+      g.fillStyle="rgba(5,5,7,.88)";g.beginPath();g.ellipse(hx,hy,6,8,0,0,TAU);g.fill();
       g.strokeStyle="rgba(215,222,234,.35)";g.lineWidth=1.6;
-      g.beginPath();g.ellipse(hx,hy-1.6,6.4,8.4,0,Math.PI,TAU);g.stroke()}
-    rr(120,90,120,15,5,metalDark(120,120));
-    /* tres canos girando: tubos separados, posicoes rodam a cada quadro */
-    const rot=(frame||0)*TAU/3;
-    const barrels=[0,1,2].map(i=>{const a=-Math.PI/2+rot+i*TAU/3;
-      return{x:180+Math.cos(a)*37,y:58+Math.sin(a)*28}});
-    barrels.sort((a,b)=>a.y-b.y);
-    for(const b of barrels){
-      poly([[b.x-15,b.y-8],[b.x+15,b.y-8],[b.x+20,106],[b.x-20,106]],metal(b.x-20,40));
-      g.fillStyle="rgba(255,255,255,.28)";g.fillRect(b.x-3,b.y-4,5.5,104);
-      rr(b.x-17,b.y-22,34,19,5,metalDark(b.x-17,34));
-      g.fillStyle="#000";g.beginPath();g.ellipse(b.x,b.y-13,9,5.2,0,0,TAU);g.fill();
-      g.strokeStyle="rgba(215,222,234,.75)";g.lineWidth=2;
-      g.beginPath();g.ellipse(b.x,b.y-13,9,5.2,0,0,TAU);g.stroke();
-      g.fillStyle="rgba(255,110,30,.8)";
-      g.beginPath();g.ellipse(b.x,b.y-13,3.4,2,0,0,TAU);g.fill()}
-    /* eixo central */
-    g.fillStyle=metalDark(165,30);g.beginPath();g.arc(180,58,15,0,TAU);g.fill();
-    g.strokeStyle="rgba(0,0,0,.6)";g.lineWidth=2;g.stroke();
-    g.fillStyle="#d4d9e2";g.beginPath();g.arc(180,58,5,0,TAU);g.fill();
-    /* alcas laterais com as duas maos enroladas nelas */
-    for(const s of[-1,1]){
-      const gx=180+s*99;
-      arm(s,gx+s*34,292);
-      rr(gx-14,204,28,92,11,metalDark(gx-14,28));
-      for(let i=0;i<4;i++){g.strokeStyle="rgba(0,0,0,.55)";g.lineWidth=2.6;
-        g.beginPath();g.moveTo(gx-12,226+i*19);g.lineTo(gx+12,226+i*19);g.stroke()}
-      handBack(gx+s*30,252,30,50,s*0.14);
-      for(let i=0;i<4;i++){const fy=224+i*20;
-        finger(gx+s*36,fy,gx-s*24,fy+3,19.5-(i===3?1.6:0))}
-      finger(gx-s*6,214,gx-s*30,192,18)}
+      g.beginPath();g.ellipse(hx,hy-1.6,6,8,0,Math.PI,TAU);g.stroke()}
+    rr(124,92,112,15,5,metalDark(124,112));
+    /* CANO UNICO grosso com freio de boca */
+    poly([[154,16],[206,16],[215,104],[145,104]],metal(145,70));
+    poly([[172,18],[188,18],[192,98],[168,98]],
+      gradX(168,24,[[0,"rgba(255,255,255,.05)"],[0.5,"rgba(255,255,255,.32)"],[1,"rgba(255,255,255,.04)"]]));
+    poly([[159,18],[165,18],[156,98],[149,98]],"rgba(255,150,80,.14)");
+    poly([[195,18],[201,18],[211,98],[204,98]],"rgba(0,0,0,.3)");
+    rr(149,2,62,28,7,metalDark(149,62));              /* freio de boca */
+    for(let i=0;i<3;i++){const sx=160+((i*17+(frame||0)*6)%40);
+      g.fillStyle="rgba(0,0,0,.8)";g.fillRect(sx,9,7,17)}
+    muzzle(180,17,12,6);
+    g.fillStyle="rgba(255,110,30,.75)";
+    g.beginPath();g.ellipse(180,17,3.6,2,0,0,TAU);g.fill();
+    /* duas maos nas alcas, punhos solidos simetricos */
+    fist(82,252,88,100,0.08,null);
+    fist(278,252,88,100,-0.08,null);
   }
   /* sombra de contato embaixo */
-  const sh=g.createLinearGradient(0,272,0,320);
-  sh.addColorStop(0,"rgba(0,0,0,0)");sh.addColorStop(1,"rgba(0,0,0,.45)");
-  g.fillStyle=sh;g.fillRect(0,272,360,48);
+  const sh=g.createLinearGradient(0,276,0,320);
+  sh.addColorStop(0,"rgba(0,0,0,0)");sh.addColorStop(1,"rgba(0,0,0,.42)");
+  g.fillStyle=sh;g.fillRect(0,276,360,44);
   return c}
 const WEAPON_FRAMES=[[weaponSprite(0,0),weaponSprite(0,1)],
   [weaponSprite(1,0),weaponSprite(1,1)],
@@ -1700,8 +1683,8 @@ const DIFFS=[{nome:"Fácil",dmg:0.65,hp:0.85,spd:0.92,ammo:1.5},
 const DIFF=()=>DIFFS[CFG.diff]||DIFFS[1];
 const ehp=t=>Math.round(ENEMY[t].hp*DIFF().hp);
 const espd=st=>st.speed*DIFF().spd;
-let AC=null,master=null,musicTimer=null,musicStep=0,musicStarted=false;
-const MUSIC_VOL=0.82; /* trilha frenetica alta, com folga p/ tiro e grito na frente */
+let AC=null,master=null,limiter=null,musicTimer=null,musicStep=0,musicStarted=false;
+const MUSIC_VOL=0.72; /* alto sem estourar o limiter (pico medido) */ /* trilha frenetica alta, com folga p/ tiro e grito na frente */
 /* ===== MIXAGEM: barramentos + limite de vozes com prioridade =====
    Antes tudo (musica, tiro, grito, passo, ambiente) caia direto no master
    sem teto: em combate somavam dezenas de osciladores, o limiter esmagava
@@ -1737,7 +1720,8 @@ function mixBegin(cat,pri,dur){if(!AC)return null;mixPrune();const now=AC.curren
     if(pri<low.pri+8){MIX_STATS.dropped++;return null}
     mixSteal(low)}
   const ev={id:++mixEventSeq,cat,pri,start:now,end:now+(dur||0.4),
-    srcs:[],gains:[],dead:false,screamLayers:0};
+    srcs:[],gains:[],dead:false,screamLayers:0,
+    cut:typeof state!=="undefined"&&state.screen==="story"};
   mixEvents.push(ev);MIX_STATS.started++;
   MIX_STATS.peakEvents=Math.max(MIX_STATS.peakEvents,mixEvents.length);
   return ev}
@@ -1778,11 +1762,12 @@ window.__audioMixStats=function(){mixPrune();return{
       proximo intervalo, sem segundo toque, sem intro. */
 function makeAudioGraph(){
   AC=new (window.AudioContext||window.webkitAudioContext)({latencyHint:"interactive"});
+  try{const rp=AC.resume();if(rp&&rp.catch)rp.catch(()=>{})}catch(e){} /* destrava ja, grafo depois */
   master=AC.createGain();master.gain.value=CFG.vol;
   /* limiter de saida: teto firme sem esmagar (o trabalho de equilibrar
      e dos barramentos e do limite de vozes, nao do limiter) */
-  const lim=AC.createDynamicsCompressor();
-  lim.threshold.value=-9;lim.knee.value=3;lim.ratio.value=20;
+  const lim=limiter=AC.createDynamicsCompressor();
+  lim.threshold.value=-7;lim.knee.value=6;lim.ratio.value=14;
   lim.attack.value=0.0015;lim.release.value=0.13;
   master.connect(lim);lim.connect(AC.destination);
   /* barramentos: arma na frente e sem compressor (transiente limpo),
@@ -1806,7 +1791,7 @@ function onAudioRunning(){
   musicStart();
   if(!musicStarted){ /* primeiro som do jogo: downbeat agora */
     musicStarted=true;musicStep=0;MUS.section="verse";MUS.barInSec=0;
-    MUS.seqIdx=0;MUS.bpm=212;musicNextT=AC.currentTime+0.01}
+    MUS.seqIdx=0;MUS.bpm=218;musicNextT=AC.currentTime+0.01}
   else if(musicNextT<AC.currentTime-0.03)
     musicNextT=AC.currentTime+0.012; /* voltou de interrupcao: sem rajada */
   musicTick()}
@@ -2133,27 +2118,31 @@ for(const k in SFX){const orig=SFX[k],meta=SFX_MIX[k]||["sfx",50,0.5,0];
       if(!ev.srcs.length&&!ev.dead){mixEvents=mixEvents.filter(e=>e!==ev);
         MIX_STATS.started--}}}}
 
-/* ===== TRILHA THRASH EXTREMAMENTE FRENETICA (composicao original) =====
-   Sem intro lenta, sem sino/orgao arrastado: do PRIMEIRO segundo entra
-   thrash metal a 212 BPM em MI MENOR — riff em palhetada alternada de
-   semicolcheias SEM PAUSA, baixo correndo junto em unissono, pedal duplo
-   continuo, caixa nos tempos 2 e 4 e pratos agressivos. Refrão em galope
-   com solo rapido; Maria a 228 BPM com pedal duplo em semicolcheias.
-   Nenhuma melodia/riff copiado de qualquer obra: composicao original.
+/* ===== TRILHA THRASH CABULOSA (composicao original) =====
+   Sem intro lenta: do PRIMEIRO segundo entra thrash a 216+ BPM em RE
+   MENOR frigio (afinaçao grave) — riff em palhetada alternada de
+   semicolcheias SEM PAUSA, baixo correndo em unissono, pedal duplo em
+   semicolcheia, caixa nos tempos 2 e 4, orgao sombrio segurando o
+   acorde por baixo e sino de escola DISTORCIDO marcando os compassos.
+   Refrão em galope com solo rapido; intensidade sobe por fase ate a
+   Maria a 236 BPM com sino no tritono. Nenhuma melodia/riff copiado.
    Toca SEMPRE em loop: menu, cutscene, jogo, pausa, morte e vitoria,
    sem buraco ao trocar de fase. So o botao de som desliga. */
 let musicGain=null,distCurve=null,musicNextT=0,musicDipUntil=0,musicDipLevel=1;
 let chugChain=null,openChain=null,bassChain=null,leadChain=null,delaySend=null,delayNode=null;
+let organChain=null,bellChain=null;
 /* ducking: a musica abaixa rapido e volta suave pro tiro/grito/susto
    aparecer sem precisar gritar por cima da banda (nunca silencia) */
 function duckMusic(secs,level){if(!AC)return;
-  const until=AC.currentTime+Math.min(secs||0.3,1.8),lv=level||0.8;
+  /* teto curto: duck longo e frequente fazia a trilha "respirar" sem parar */
+  const until=AC.currentTime+Math.min(secs||0.3,0.9);
+  const lv=Math.max(level||0.8,(secs||0.3)>0.9?0.85:0);
   if(until>=musicDipUntil){musicDipUntil=until;musicDipLevel=lv}
   else musicDipLevel=Math.min(musicDipLevel,lv)}
-const MUS={section:"verse",barInSec:0,seqIdx:0,bpm:212,rootOff:0,stepDur:60/212/4};
+const MUS={section:"verse",barInSec:0,seqIdx:0,bpm:218,rootOff:0,stepDur:60/218/4};
 const MUS_SEQ=[["verse",4],["chorus",4],["verse",4],["chorus",4]];
 const MUS_ROOTS=[0,0,2,3,3,5,-2]; /* sobe pouco por fase; Maria desce: mais pesado */
-const nf=semi=>82.41*Math.pow(2,(semi+MUS.rootOff)/12); /* MI menor (E2) */
+const nf=semi=>73.42*Math.pow(2,(semi+MUS.rootOff)/12); /* RE menor frigio (D2), grave e pesado */
 /* pulso da batida p/ as luzes piscantes: forte em todo tempo, decaimento suave */
 function musicPulse(){
   if(!AC||!musicTimer||!musicStarted)return{pulse:0.3+0.25*Math.sin(levelT*3.4),inten:0.3};
@@ -2213,10 +2202,9 @@ function guitarNote(freq,t,dur,vol,muted){
     const sg=AC.createGain();sg.gain.value=0.4;sub.connect(sg);sg.connect(g);
     sub.start(t);sub.stop(t+dur+0.03)}
   if(vol>=0.115)pickNoise(t,vol*0.3,g)} /* palhetada so no acento */
-function powerChord(semi,t,dur,vol){ /* tonica + quinta + oitava */
+function powerChord(semi,t,dur,vol){ /* tonica + quinta (+ sub da tonica) */
   guitarNote(nf(semi),t,dur,vol,false);
-  guitarNote(nf(semi+7),t,dur,vol*0.82,false);
-  guitarNote(nf(semi+12),t,dur,vol*0.55,false)}
+  guitarNote(nf(semi+7),t,dur,vol*0.85,false)}
 function chug(semi,t,stepDur,vol){guitarNote(nf(semi),t,stepDur*1.25,vol,true)}
 /* baixo correndo junto, palhetado, em unissono com o riff */
 function bassNote(semi,t,dur,vol){const f=nf(semi);
@@ -2266,12 +2254,34 @@ function tom(t,freq,vol){const o=AC.createOscillator();o.type="sine";
   const g=AC.createGain();g.gain.setValueAtTime(vol,t);
   g.gain.exponentialRampToValueAtTime(0.001,t+0.2);
   o.connect(g);g.connect(musicGain);o.start(t);o.stop(t+0.24)}
+/* orgao sombrio por baixo da banda: acorde menor sustentado o compasso
+   inteiro (tonica/quinta/terca menor), ataque macio, sem roubar o riff */
+function organChord(semi,t,dur,vol){
+  const g=AC.createGain();
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+0.09);
+  g.gain.setValueAtTime(vol,t+dur*0.78);
+  g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  g.connect(organChain);
+  for(const[off,type,lv]of[[12,"triangle",1],[19,"sine",0.72],[15,"sawtooth",0.34],[24,"sine",0.3]]){
+    const o=AC.createOscillator();o.type=type;o.frequency.value=nf(semi+off);
+    const og=AC.createGain();og.gain.value=lv;o.connect(og);og.connect(g);
+    o.start(t);o.stop(t+dur+0.03)}}
+/* sino da escola distorcido: parciais inarmonicos de sino de verdade
+   passando pela distorcao — marca o compasso como um relogio do inferno */
+function bellStrike(semi,t,vol){
+  for(const[mult,lv,dec]of[[1,1,1.5],[2.74,0.5,0.95],[5.43,0.2,0.5]]){
+    const o=AC.createOscillator();o.type="sine";
+    o.frequency.value=nf(semi+24)*mult;
+    const g=AC.createGain();g.gain.setValueAtTime(vol*lv,t);
+    g.gain.exponentialRampToValueAtTime(0.001,t+dec);
+    o.connect(g);g.connect(bellChain);o.start(t);o.stop(t+dec+0.03)}}
 function bossActive(){return !!(boss&&boss.alert&&!boss.dead)}
 function combatActive(){return state.screen==="game"&&enemies.some(e=>e.alert&&!e.dead)}
 /* decide a secao sempre na virada do compasso: nunca corta no meio */
 function musicBarStart(){
   MUS.rootOff=MUS_ROOTS[Math.min(state.level,MUS_ROOTS.length-1)]||0;
-  const base=208+Math.min(state.level,5)*2; /* frenetico sempre: 208-218 BPM */
+  const base=216+Math.min(state.level,5)*2; /* frenetico sempre: 216-226 BPM */
   if(bossActive()){if(MUS.section!=="maria"){MUS.section="maria";MUS.barInSec=0}}
   else if(MUS.section==="maria"){MUS.section="chorus";MUS.barInSec=0;MUS.seqIdx=1}
   else if(state.screen==="victory"){MUS.section="chorus";MUS.seqIdx=1;
@@ -2279,41 +2289,49 @@ function musicBarStart(){
   else if(MUS.barInSec>=MUS_SEQ[MUS.seqIdx][1]){
     MUS.seqIdx=(MUS.seqIdx+1)%MUS_SEQ.length;MUS.barInSec=0;
     MUS.section=MUS_SEQ[MUS.seqIdx][0]}
-  const target=MUS.section==="maria"?228:MUS.section==="chorus"?base+6:base;
+  const target=MUS.section==="maria"?236:MUS.section==="chorus"?base+6:base;
   MUS.bpm+=Math.max(-6,Math.min(6,target-MUS.bpm)); /* muda suave, sem buraco */
   if(delayNode)delayNode.delayTime.setTargetAtTime(60/MUS.bpm*0.75,AC.currentTime,0.1);
   MUS.barInSec++}
 function musicStepPlay(step,t,stepDur){
   const s=step%16,bar=MUS.barInSec-1,sec=MUS.section;
+  const lvl=Math.min(state.level,6),barDur=stepDur*16;
   if(sec==="verse"){
     const semi=VERSE_RIFF[bar%4][s];
-    if(s%4===0)powerChord(semi,t,stepDur*2.4,0.115); /* acento no tempo */
-    else chug(semi,t,stepDur,s%2?0.08:0.096);        /* palhetada sem pausa */
-    bassNote(semi,t,stepDur*1.15,0.19);
-    if(s%2===0)kick(t,0.56);                           /* pedal duplo em colcheias */
-    if(s===4||s===12)snare(t,0.44);
+    if(s%4===0)powerChord(semi,t,stepDur*2.4,0.11); /* acento no tempo */
+    else chug(semi,t,stepDur,s%2?0.076:0.092);        /* palhetada sem pausa */
+    bassNote(semi,t,stepDur*1.15,0.18);
+    kick(t,s%2?0.34:0.5);                             /* pedal duplo em semicolcheia */
+    if(s===4||s===12)snare(t,0.42);
+    if(s===15&&lvl>=3)snare(t,0.2);                   /* ghost: fases fundas apertam */
     hat(t,s%2?0.03:0.048,s===14);
+    if(s===0){organChord([0,0,6,1][bar%4],t,barDur,0.07+lvl*0.008);
+      if(bar%2===0)bellStrike(0,t,0.085+lvl*0.005)}
     if(bar===0&&s===0)crash(t,0.16);
     if(bar===3&&s>=12)tom(t,[165,147,123,98][s-12],0.24); /* virada de tons */
   }else if(sec==="chorus"){
     const root=CHORUS_ROOTS[bar%4];
-    if(s%4===0)powerChord(root,t,stepDur*2.6,0.118);
-    else chug(root,t,stepDur,s%4===1?0.072:0.102);     /* galope: longo-curto-curto */
-    bassNote(root+(s%8===6?12:0),t,stepDur*1.15,0.195);
-    if(s%2===0)leadNote(CHORUS_LEAD[bar%4][s/2],t,stepDur*1.9,0.06);
-    if(s%2===0)kick(t,0.56);else if(s%4===3)kick(t,0.42); /* pedal duplo reforcado */
-    if(s===4||s===12)snare(t,0.46);
+    if(s%4===0)powerChord(root,t,stepDur*2.6,0.114);
+    else chug(root,t,stepDur,s%4===1?0.07:0.098);      /* galope: longo-curto-curto */
+    bassNote(root+(s%8===6?12:0),t,stepDur*1.15,0.185);
+    if(s%2===0)leadNote(CHORUS_LEAD[bar%4][s/2],t,stepDur*1.9,0.064);
+    kick(t,s%2?0.38:0.5);                            /* pedal duplo continuo */
+    if(s===4||s===12)snare(t,0.44);
     hat(t,s%2?0.032:0.05,s%4===2);
+    if(s===0){organChord(root,t,barDur,0.082+lvl*0.008);
+      if(bar===0)bellStrike(root,t,0.098)}
     if(bar===0&&s===0)crash(t,0.17);
-  }else{ /* maria: 228 BPM, pedal duplo em semicolcheias, tremolo no tritono */
+  }else{ /* maria: 236 BPM, pedal duplo em semicolcheias, tremolo no tritono */
     const semi=MARIA_RIFF[bar%2][s];
-    if(s%4===0)powerChord(semi,t,stepDur*2.2,0.122);
-    else chug(semi,t,stepDur,0.1);
-    bassNote(semi,t,stepDur*1.1,0.2);
-    kick(t,s%2?0.44:0.58);                            /* pedal duplo continuo */
-    if(s===4||s===12||s===14)snare(t,s===14?0.36:0.48);
+    if(s%4===0)powerChord(semi,t,stepDur*2.2,0.118);
+    else chug(semi,t,stepDur,0.096);
+    bassNote(semi,t,stepDur*1.1,0.19);
+    kick(t,s%2?0.4:0.52);                             /* pedal duplo continuo */
+    if(s===4||s===12||s===14)snare(t,s===14?0.32:0.46);
+    if(s===7)snare(t,0.2);
     hat(t,0.045,s%2===1);
-    if(s===0)crash(t,0.14);
+    if(s===0){organChord(bar%2?6:0,t,barDur,0.125);    /* orgao no tritono */
+      bellStrike(bar%2?6:0,t,0.12);crash(t,0.13)}
     if(s===0)leadNote(30,t,stepDur*3,0.042);            /* tritono gritando */
     if(s===10)leadNote(31,t,stepDur*3,0.04);
   }}
@@ -2324,22 +2342,22 @@ function musicStart(){if(musicTimer||!AC)return;
   comp.threshold.value=-14;comp.knee.value=16;comp.ratio.value=3.5;comp.attack.value=0.003;
   comp.release.value=0.14;comp.connect(master);
   const shelfLo=AC.createBiquadFilter();shelfLo.type="lowshelf";
-  shelfLo.frequency.value=130;shelfLo.gain.value=1.8;shelfLo.connect(comp);
+  shelfLo.frequency.value=130;shelfLo.gain.value=1.2;shelfLo.connect(comp);
   const shelfHi=AC.createBiquadFilter();shelfHi.type="highshelf";
-  shelfHi.frequency.value=6200;shelfHi.gain.value=2.4;shelfHi.connect(shelfLo);
+  shelfHi.frequency.value=6200;shelfHi.gain.value=1.6;shelfHi.connect(shelfLo);
   musicGain=AC.createGain();musicGain.gain.value=MUSIC_VOL;musicGain.connect(shelfHi);
   distCurve=new Float32Array(512);
-  for(let i=0;i<512;i++){const x=i/256-1;distCurve[i]=Math.tanh(4.4*x)}
+  for(let i=0;i<512;i++){const x=i/256-1;distCurve[i]=Math.tanh(5.4*x)}
   const mkChain=(freq,q,vol,over)=>{const sh=AC.createWaveShaper();
     sh.curve=distCurve;sh.oversample=over?"2x":"none";
     const f=AC.createBiquadFilter();f.type="lowpass";f.frequency.value=freq;f.Q.value=q;
     const g=AC.createGain();g.gain.value=vol;
     sh.connect(f);f.connect(g);g.connect(musicGain);return sh};
-  chugChain=mkChain(3100,0.8,1.0);   /* palm-mute com mordida */
-  openChain=mkChain(4700,0.6,0.95,true);  /* acorde aberto brilhante */
+  chugChain=mkChain(2600,0.9,1.06);  /* palm-mute grave e com mordida */
+  openChain=mkChain(4300,0.6,0.98,true);  /* acorde aberto brilhante */
   bassChain=(()=>{const sh=AC.createWaveShaper();sh.curve=distCurve;
-    const f=AC.createBiquadFilter();f.type="lowpass";f.frequency.value=760;
-    const g=AC.createGain();g.gain.value=1.05;
+    const f=AC.createBiquadFilter();f.type="lowpass";f.frequency.value=700;
+    const g=AC.createGain();g.gain.value=1.14;
     sh.connect(f);f.connect(g);g.connect(musicGain);return sh})();
   leadChain=mkChain(5400,0.5,0.85,true);
   /* eco curto do solo, sincronizado ao BPM */
@@ -2350,6 +2368,16 @@ function musicStart(){if(musicTimer||!AC)return;
   delayNode.connect(df);df.connect(fb);fb.connect(delayNode);
   df.connect(dwet);dwet.connect(musicGain);
   delaySend=AC.createGain();delaySend.gain.value=0.38;delaySend.connect(delayNode);
+  /* orgao: passa-baixa fechado, so o peso sombrio por baixo */
+  organChain=(()=>{const f=AC.createBiquadFilter();f.type="lowpass";
+    f.frequency.value=820;const g=AC.createGain();g.gain.value=0.62;
+    f.connect(g);g.connect(musicGain);return f})();
+  /* sino distorcido: mesma distorcao da guitarra + foco nos medios */
+  bellChain=(()=>{const sh=AC.createWaveShaper();sh.curve=distCurve;
+    const f=AC.createBiquadFilter();f.type="bandpass";
+    f.frequency.value=1350;f.Q.value=0.65;
+    const g=AC.createGain();g.gain.value=0.85;
+    sh.connect(f);f.connect(g);g.connect(musicGain);return sh})();
   musicNextT=0;musicStep=0;
   musicTimer=setInterval(musicTick,25);
   if(AC.state==="running")onAudioRunning()} /* suspenso: nada agendado */
@@ -2360,13 +2388,15 @@ let lastDip=1;
 function musicTick(){
   if(!AC||!musicGain||AC.state!=="running")return;
   if(!musicStarted){onAudioRunning();return}
-  if(musicNextT<AC.currentTime-0.01)
-    musicNextT=AC.currentTime+0.01; /* travou um frame: pula o perdido, sem rajada atrasada */
+  if(musicNextT<AC.currentTime-0.01){
+    /* travou (frame pesado): retoma no proximo compasso, sem rajada nem buraco */
+    musicStep=Math.ceil(musicStep/16)*16;
+    musicNextT=AC.currentTime+0.01}
   const dip=AC.currentTime<musicDipUntil?musicDipLevel:1;
   if(Math.abs(dip-lastDip)>0.01){lastDip=dip;
     musicGain.gain.setTargetAtTime(MUSIC_VOL*dip,AC.currentTime,
       dip<1?0.025:0.16)} /* desce rapido, volta macio: sem bombeio */
-  while(musicNextT<AC.currentTime+0.12){
+  while(musicNextT<AC.currentTime+0.2){ /* folga maior: main thread do raycast nao fura a trilha */
     if(musicStep%16===0)musicBarStart();
     const stepDur=60/MUS.bpm/4;MUS.stepDur=stepDur;
     musicStepPlay(musicStep,musicNextT,stepDur);
@@ -3986,7 +4016,7 @@ function render(){
     const mgShake=state.weapon===2&&(flashT>0||recoil>0.22)&&!reduced;
     const jitX=mgShake?(Math.random()-0.5)*VW*0.007:0,
           jitY=mgShake?(Math.random()-0.5)*VH*0.009:0;
-    const ww=VW<VH?Math.min(VW*0.8,VH*0.62):Math.min(VH*0.48,VW*0.34),wh=ww*320/360;
+    const ww=VW<VH?Math.min(VW*0.86,VH*0.66):Math.min(VH*0.57,VW*0.40),wh=ww*320/360;
     const kick=recoil*recoil;
     const wx=VW/2-ww/2+bobX+jitX,
           wy=VH-hudH-wh*0.93+bobY+recoil*VH*[0.045,0.08,0.032][state.weapon]
@@ -4083,7 +4113,7 @@ function updateHUD(){
   $("hudAmmo").textContent=w.ammo==="balas"?state.balas:state.cartuchos;
   $("ammoBalas").textContent=state.balas;$("ammoCart").textContent=state.cartuchos;
   $("weaponName").textContent=w.nome;
-  for(let i=0;i<3;i++){const el=$("w"+(i+2));
+  for(let i=0;i<3;i++){const el=$("w"+(i+1));
     el.className=!state.has[i]?"no":i===state.weapon?"on":""}
   $("keyHud").textContent=state.key?"🗝":"—";
   $("keyHud").style.color="#ffb347";
@@ -4255,8 +4285,9 @@ function shoot(){const w=WEAPONS[state.weapon];
   if(shells.length<24)shells.push({x:0.56,y:0.52,vx:0.55+Math.random()*0.3,
     vy:-0.85-Math.random()*0.3,rot:Math.random()*TAU,vr:(Math.random()-0.5)*22,
     life:0.85,big:state.weapon===1});shake=reduced?0:Math.max(shake,state.weapon===1?0.55:0.22);
-  if(state.weapon===0){SFX.tiro();setTimeout(()=>SFX.casca(),160)}
-  else if(state.weapon===1){SFX.escopeta();setTimeout(()=>SFX.pump(),330)} /* pump da doze */
+  if(state.weapon===0){SFX.tiro();setTimeout(()=>{if(state.screen==="game")SFX.casca()},160)}
+  else if(state.weapon===1){SFX.escopeta();
+    setTimeout(()=>{if(state.screen==="game")SFX.pump()},330)} /* pump da doze */
   else SFX.metralha();
   for(const e of enemies)if(Math.hypot(e.x-px,e.y-py)<8.5)alertEnemy(e);
   for(let p=0;p<w.pellets;p++){const ang=pa+(Math.random()-0.5)*2*w.spread;
@@ -4714,6 +4745,8 @@ function showStoryLine(){const[who,text]=storyLines[storyIdx];cutT=0;clearCutTim
     cutIntro?"Entrar na escola":"Começar a fase";
 }
 function endStory(){clearCutTimers(); /* nenhum som da cutscene cai atrasado no jogo */
+  /* sons longos ja tocando (trovao, sino, portao, sussurro) morrem no pulo */
+  for(const ev of mixEvents.slice())if(ev.cut)mixSteal(ev);
   const d=storyDone;storyDone=null;if(d)d()}
 $("storyNext").addEventListener("click",()=>{audioInit();
   if(storyIdx<storyLines.length-1){storyIdx++;showStoryLine()}else endStory()});
@@ -4783,12 +4816,12 @@ $("mapBtn").addEventListener("click",()=>{CFG.map=!CFG.map;$("cfgMap").checked=C
 let volAntes=1;
 $("soundBtn").addEventListener("click",()=>{audioInit();
   if(CFG.vol>0){volAntes=CFG.vol;CFG.vol=0}else CFG.vol=volAntes||1;
-  if(master)master.gain.value=CFG.vol;
+  if(master)master.gain.setTargetAtTime(CFG.vol,AC.currentTime,0.02);
   $("cfgVol").value=CFG.vol*100;
-  $("soundBtn").textContent=CFG.vol>0?"🔊":"🔇"});
+  $("soundBtn").textContent=CFG.vol>0?"🔊":"🔇";saveGame()});
 /* configurações */
 $("cfgVol").addEventListener("input",e=>{CFG.vol=e.target.value/100;
-  if(master)master.gain.value=CFG.vol;
+  if(master)master.gain.setTargetAtTime(CFG.vol,AC.currentTime,0.02);
   $("soundBtn").textContent=CFG.vol>0?"🔊":"🔇";saveGame()});
 $("cfgSens").addEventListener("input",e=>{CFG.sens=e.target.value/100;saveGame()});
 $("cfgMap").addEventListener("change",e=>{CFG.map=e.target.checked;saveGame()});
@@ -4885,7 +4918,7 @@ addEventListener("keydown",e=>{if(rotateBlocked)return;
   if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k))e.preventDefault();
   if(state.screen==="game"){
     if(k==="e")useAction();
-    if(k>="1"&&k<="4"){const n=k==="1"?0:+k-2;startSwap(n)}
+    if(k>="1"&&k<="3")startSwap(+k-1);
     if(k==="q")swapWeapon();
     if(k==="m")$("mapBtn").click();
     if(k==="f")toggleFullscreen();
@@ -4950,7 +4983,8 @@ addEventListener("click",audioInit,true);
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".btn");
   if(!b||!AC)return;if(b.id==="storyNext")SFX.papel();else SFX.clique()});
 addEventListener("keydown",audioInit,true);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&AC&&AC.state==="suspended")AC.resume()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&AC&&AC.state!=="running"){
+  const rp=AC.resume();if(rp&&rp.then)rp.then(()=>onAudioRunning()).catch(()=>{})}});
 loadLevel(0,false);showScreen("menu");updateHUD();checkOrientation();
 /* SEM prewarm: contexto criado suspenso antes do gesto trava buffer grande
    no Android e TODO o som sai atrasado no gameplay. O contexto nasce no
